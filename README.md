@@ -75,47 +75,6 @@ Web Eater implements a **ReAct (Reasoning + Acting)** agent pattern using LangGr
 
 ![ReAct Workflow](workflow.png)
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      USER INPUT                             │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-                         ▼
-         ┌───────────────────────────────────┐
-         │      CHAT NODE (LLM Reasoning)    │
-         │  - Analyzes user query            │
-         │  - Decides if tools are needed    │
-         │  - May request tool_calls         │
-         └────────────┬──────────────────────┘
-                      │
-                      ▼
-         ┌─────────────────────────────────┐
-         │   ROUTER (Control Flow)         │
-         │   Tool calls requested?         │
-         └─┬───────────────────────────┬──┘
-           │                           │
-        YES│                           │NO
-           │                           │
-           ▼                           ▼
-┌─────────────────────────┐  ┌──────────────────┐
-│  TOOL NODE (Execution)  │  │  END - Return    │
-│  - current_datetime()   │  │  Final Answer    │
-│  - search_web()         │  └──────────────────┘
-│  - Collect results      │
-└──────────┬──────────────┘
-           │
-           ▼
-      (Results returned as ToolMessages)
-           │
-           ▼
-    ┌──────────────────┐
-    │  CHAT NODE AGAIN │
-    │  (Process results)
-    └────────┬─────────┘
-             │
-      Loop back to ROUTER
-```
-
 ### Components Breakdown
 
 **1. MessagesState (Shared State)**
@@ -186,39 +145,6 @@ Response: "According to search results, Bitcoin is..."
 - `tavily-python`: Web search API
 - `streamlit`: Web UI framework
 - `python-dotenv`: Environment variable management
-
-## Deployment
-
-### Streamlit Cloud (Easiest)
-
-1. **Push to GitHub**
-   - Create a GitHub repo and push your code
-   - Ensure `.env` is in `.gitignore` (don't commit secrets!)
-
-2. **Deploy on Streamlit Cloud**
-   - Go to [share.streamlit.io](https://share.streamlit.io)
-   - Click "New app" and select your GitHub repo
-   - Set the main file to `app.py`
-   - Click "Deploy"
-
-3. **Add Secrets**
-   - Go to app settings (gear icon)
-   - Click "Secrets" in the sidebar
-   - Add your API keys:
-     ```
-     GROQ_API_KEY = "your_groq_api_key_here"
-     TAVILY_API_KEY = "your_tavily_api_key_here"
-     ```
-   - The app will automatically reload with secrets
-
-**Important Notes:**
-- `requirements.txt` and `runtime.txt` are automatically detected by Streamlit Cloud
-- Python 3.12 is supported on Streamlit Cloud
-- Streamlit Cloud has a 1GB memory limit, which is sufficient for this agent
-
-### Docker / Other Platforms
-
-See standard deployment guides for Streamlit apps.
 
 ## License
 
