@@ -48,6 +48,20 @@ Get your keys from:
 - [Groq Console](https://console.groq.com)
 - [Tavily API](https://tavily.com)
 
+### 3. Setup LangSmith (Optional - for Tracing)
+
+To enable LangSmith tracing for debugging and monitoring:
+
+1. Get your API key from [LangSmith Dashboard](https://smith.langchain.com)
+2. Add to your `.env` file:
+```
+LANGCHAIN_TRACING_V2=true
+LANGCHAIN_API_KEY=your_langsmith_api_key_here
+LANGCHAIN_PROJECT=web-eater
+```
+
+This will automatically trace all LLM calls, tool executions, and agent decisions in LangSmith.
+
 ## Usage
 
 ### Run the Streamlit App
